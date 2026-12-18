@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="h-dvh max-h-dvh overflow-hidden">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Cek Expired UHT (QC)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -11,61 +11,66 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        body {
+        html, body {
             font-family: 'Inter', sans-serif;
+            height: 100dvh;
+            max-height: 100dvh;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen antialiased overflow-x-hidden">
-    <!-- Container Utama -->
-    <div class="max-w-5xl mx-auto px-2.5 py-4 sm:px-4 sm:py-10 w-full">
-        <!-- Header -->
-        <header class="text-center mb-4 sm:mb-8">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-[10px] sm:text-xs font-bold tracking-wide uppercase mb-2 sm:mb-3">
-                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<body class="h-dvh max-h-dvh w-full overflow-hidden bg-slate-50 text-slate-900 antialiased flex flex-col">
+    <!-- Container Utama 1 Layar Penuh Tanpa Scroll -->
+    <div class="flex-1 min-h-0 w-full max-w-5xl mx-auto px-2 py-2 sm:px-4 sm:py-3 flex flex-col gap-2 sm:gap-3 overflow-hidden">
+        <!-- Header Ringkas -->
+        <header class="shrink-0 text-center">
+            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[9px] sm:text-[11px] font-bold tracking-wide uppercase">
+                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
                 Quality Control • Susu UHT
             </div>
-            <h1 class="text-xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+            <h1 class="text-base sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-tight mt-0.5">
                 Cek Expired UHT
             </h1>
         </header>
 
-        <!-- Panel Input Tanggal Produksi -->
-        <section class="bg-white rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 p-3.5 sm:p-6 mb-3.5 sm:mb-6">
-            <div class="flex flex-col md:flex-row md:items-end gap-3 sm:gap-4">
+        <!-- Panel Input Tanggal Produksi Ringkas -->
+        <section class="shrink-0 bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200 p-2 sm:p-3">
+            <div class="flex flex-col sm:flex-row sm:items-end gap-1.5 sm:gap-3">
                 <div class="flex-1 min-w-0">
-                    <label for="prodDate" class="block text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5 sm:mb-2">
+                    <label for="prodDate" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1">
                         Tanggal Produksi
                     </label>
                     <input
                         type="date"
                         id="prodDate"
-                        class="w-full min-h-[48px] rounded-xl sm:rounded-2xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 sm:px-4 sm:py-3 text-base sm:text-lg font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+                        class="w-full h-9 sm:h-10 rounded-lg sm:rounded-xl border border-slate-300 bg-slate-50 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
                     >
                 </div>
 
-                <!-- 3 Tombol Cepat Tanggal (Sejajar 3 Kolom di HP & Desktop) -->
-                <div class="grid grid-cols-3 md:flex gap-2 w-full md:w-auto">
+                <!-- 3 Tombol Cepat Tanggal (Sejajar grid-cols-3) -->
+                <div class="grid grid-cols-3 gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0">
                     <button
                         type="button"
                         onclick="setRelativeDate(-1)"
-                        class="min-h-[44px] px-2 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border border-slate-200 bg-white hover:bg-slate-100 active:bg-slate-200 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer text-center"
+                        class="h-8 sm:h-10 px-2 sm:px-3.5 rounded-lg sm:rounded-xl border border-slate-200 bg-white hover:bg-slate-100 active:bg-slate-200 text-[11px] sm:text-xs font-semibold text-slate-700 transition cursor-pointer text-center whitespace-nowrap"
                     >
                         Kemarin
                     </button>
                     <button
                         type="button"
                         onclick="setRelativeDate(0)"
-                        class="min-h-[44px] px-2 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-xs sm:text-sm font-semibold text-white shadow-sm transition cursor-pointer text-center"
+                        class="h-8 sm:h-10 px-2 sm:px-3.5 rounded-lg sm:rounded-xl bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-[11px] sm:text-xs font-semibold text-white shadow-sm transition cursor-pointer text-center whitespace-nowrap"
                     >
                         Hari Ini
                     </button>
                     <button
                         type="button"
                         onclick="setRelativeDate(1)"
-                        class="min-h-[44px] px-2 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border border-slate-200 bg-white hover:bg-slate-100 active:bg-slate-200 text-xs sm:text-sm font-semibold text-slate-700 transition cursor-pointer text-center"
+                        class="h-8 sm:h-10 px-2 sm:px-3.5 rounded-lg sm:rounded-xl border border-slate-200 bg-white hover:bg-slate-100 active:bg-slate-200 text-[11px] sm:text-xs font-semibold text-slate-700 transition cursor-pointer text-center whitespace-nowrap"
                     >
                         Besok
                     </button>
@@ -73,366 +78,358 @@
             </div>
         </section>
 
-        <!-- Grid Kartu Hasil: WAJIB 2 Kolom Berdampingan di Mobile & Desktop -->
-        <main class="grid grid-cols-2 gap-2.5 sm:gap-6 items-stretch">
-            <!-- Kartu 1: 6 Bulan • Full Cream 750ml -->
-            <article id="card6" class="min-w-0 bg-white rounded-2xl sm:rounded-3xl shadow-sm border-2 border-sky-200 p-2.5 sm:p-6 flex flex-col gap-2.5 sm:gap-5">
+        <!-- Grid 2 Kolom Berdampingan (Mobile & Desktop) Memenuhi Sisa Tinggi Layar -->
+        <main class="grid grid-cols-2 gap-2 sm:gap-4 flex-1 min-h-0 items-stretch overflow-hidden">
+            <!-- Kartu Kiri: 6 Bulan • Full Cream 750ml -->
+            <article id="card6" class="min-w-0 min-h-0 bg-white rounded-xl sm:rounded-2xl shadow-sm border-2 border-sky-200 p-2 sm:p-3.5 flex flex-col gap-1.5 sm:gap-2 overflow-hidden">
                 <!-- Header Kartu -->
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-3">
+                <div class="shrink-0 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
                     <div class="min-w-0">
-                        <div class="inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-sky-100 text-sky-800 text-[9px] sm:text-xs font-extrabold uppercase tracking-wide max-w-full">
-                            <svg class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <div class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[8.5px] sm:text-[11px] font-extrabold uppercase tracking-wide max-w-full">
+                            <svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                             </svg>
                             <span class="truncate">6 Bulan • Full Cream 750ml</span>
                         </div>
-                        <p class="text-[9.5px] sm:text-xs font-semibold text-slate-500 mt-1 leading-snug">Khusus varian Full Cream 750ml</p>
+                        <p class="text-[8.5px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight truncate">Khusus varian Full Cream 750ml</p>
                     </div>
-                    <span id="days6" class="self-start shrink-0 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-slate-100 text-slate-700 text-[9.5px] sm:text-xs font-bold">
+                    <span id="days6" class="self-start shrink-0 px-1.5 sm:px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[8.5px] sm:text-[10px] font-bold whitespace-nowrap">
                         -- Hari
                     </span>
                 </div>
 
-                <!-- Info Tanggal Expired & Produksi (flex-1 agar kotak preview sejajar horizontal) -->
-                <div class="flex-1 min-w-0">
-                    <p class="text-[9.5px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Tanggal Expired</p>
-                    <h2 id="ed6Full" class="text-[15px] sm:text-3xl font-extrabold text-sky-950 mt-0.5 sm:mt-1 leading-tight break-words">--</h2>
-                    <p id="ed6Day" class="text-[11px] sm:text-sm font-semibold text-sky-600 mt-0.5">--</p>
-                    <p class="text-[9.5px] sm:text-xs font-medium text-slate-500 mt-1 sm:mt-1.5 leading-snug">
-                        Produksi: <strong class="text-sky-950"><span class="prod-day-text">-</span>, <span class="prod-date-text">-</span></strong>
-                    </p>
-                </div>
-
-                <!-- Preview Ilustrasi Kemasan 750ml (Tinggi Sama Persis di Mobile & Desktop) -->
-                <div class="relative rounded-xl sm:rounded-2xl overflow-hidden border border-sky-200 bg-white flex items-center justify-center p-2 sm:p-4 h-[190px] sm:h-[270px] mt-auto">
-                    <div class="relative h-full w-auto max-w-full flex items-center justify-center select-none">
-                        <svg viewBox="0 0 240 430" class="h-full w-auto max-w-full object-contain drop-shadow-md" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Kemasan Susu UHT Full Cream 750ml">
-                            <defs>
-                                <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
-                                    <stop offset="0%" stop-color="#94a3b8"/>
-                                    <stop offset="30%" stop-color="#e2e8f0"/>
-                                    <stop offset="65%" stop-color="#cbd5e1"/>
-                                    <stop offset="100%" stop-color="#64748b"/>
-                                </linearGradient>
-                                <linearGradient id="bodyShade750" x1="0" y1="0" x2="1" y2="0">
-                                    <stop offset="0%" stop-color="#e2e8f0"/>
-                                    <stop offset="8%" stop-color="#f8fafc"/>
-                                    <stop offset="92%" stop-color="#f8fafc"/>
-                                    <stop offset="100%" stop-color="#cbd5e1"/>
-                                </linearGradient>
-                                <linearGradient id="bottomBlue750" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#0284c7"/>
-                                    <stop offset="100%" stop-color="#0369a1"/>
-                                </linearGradient>
-                            </defs>
-
-                            <!-- Tutup Ulir Abu-Abu -->
-                            <rect x="78" y="6" width="84" height="32" rx="6" fill="url(#capGrad)" stroke="#475569" stroke-width="1.5"/>
-                            <rect x="76" y="34" width="88" height="8" rx="3" fill="url(#capGrad)" stroke="#475569" stroke-width="1.2"/>
-                            <g stroke="#64748b" stroke-width="1.2" opacity="0.65">
-                                <line x1="88" y1="9" x2="88" y2="33"/>
-                                <line x1="99" y1="9" x2="99" y2="33"/>
-                                <line x1="110" y1="9" x2="110" y2="33"/>
-                                <line x1="120" y1="9" x2="120" y2="33"/>
-                                <line x1="130" y1="9" x2="130" y2="33"/>
-                                <line x1="141" y1="9" x2="141" y2="33"/>
-                                <line x1="152" y1="9" x2="152" y2="33"/>
-                            </g>
-                            <line x1="79" y1="21" x2="161" y2="21" stroke="#475569" stroke-width="1.2" opacity="0.6"/>
-
-                            <!-- Bahu Miring Hitam/Navy -->
-                            <path d="M22,42 L218,42 L228,108 L12,108 Z" fill="#0f172a"/>
-                            <path d="M22,42 L12,108 L46,84 Z" fill="#1e293b"/>
-                            <path d="M218,42 L228,108 L194,84 Z" fill="#1e293b"/>
-
-                            <!-- Kotak Putih Stempel EXP di Bagian Atas -->
-                            <rect x="46" y="48" width="148" height="22" rx="4" fill="#ffffff"/>
-
-                            <!-- Badan Utama Kemasan -->
-                            <path d="M12,108 Q120,66 228,108 L228,412 L12,412 Z" fill="url(#bodyShade750)"/>
-
-                            <!-- Lencana Pilihan Lebih Sehat -->
-                            <g transform="translate(178, 92)">
-                                <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#16a34a" stroke-width="3.5"/>
-                                <circle cx="0" cy="0" r="19" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="2,1"/>
-                                <path d="M-9,1 L-3,7 L10,-7" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                <text x="0" y="-12" text-anchor="middle" font-size="4.2" font-weight="800" fill="#166534" font-family="Inter, sans-serif">PILIHAN LEBIH SEHAT</text>
-                            </g>
-
-                            <!-- Bercak Hitam Sapi Kiri & Kanan -->
-                            <path d="M12,108 Q36,120 30,148 Q26,168 12,172 Z" fill="#0f172a"/>
-                            <path d="M12,210 Q48,205 52,238 Q56,268 12,276 Z" fill="#0f172a"/>
-                            <path d="M228,188 Q190,196 188,226 Q186,256 228,262 Z" fill="#0f172a"/>
-
-                            <!-- Logo Cimory (Tanpa Gunung & Bendera) -->
-                            <image
-                                href="https://smesta.umkm.go.id/storage/company/06ebaf4306562823d37da3071facc9d0/logo/32228.png"
-                                x="15"
-                                y="72"
-                                width="210"
-                                height="88"
-                                preserveAspectRatio="xMidYMid meet"
-                            />
-
-                            <!-- Teks made from FRESH MILK -->
-                            <text x="120" y="172" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="0.5">made from</text>
-                            <text x="120" y="201" text-anchor="middle" font-size="31" font-weight="900" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="1.2">FRESH</text>
-                            <text x="120" y="230" text-anchor="middle" font-size="31" font-weight="900" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="1.5">MILK</text>
-
-                            <!-- Pita & Teks Full Cream -->
-                            <path d="M40,256 Q120,242 200,256" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
-                            <text x="120" y="274" text-anchor="middle" font-size="22" font-weight="900" font-style="italic" fill="#0f172a" font-family="Inter, sans-serif">Full Cream</text>
-                            <path d="M40,282 Q120,268 200,282" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
-
-                            <!-- Padang Rumput Hijau -->
-                            <path d="M12,306 Q65,286 125,308 Q175,322 228,298 L228,365 L12,365 Z" fill="#65a30d"/>
-                            <path d="M12,324 Q70,308 132,328 Q182,340 228,320 L228,365 L12,365 Z" fill="#4d7c0f" opacity="0.45"/>
-
-                            <!-- Sapi Kecil -->
-                            <g transform="translate(58, 314) scale(0.8)">
-                                <ellipse cx="0" cy="0" rx="14" ry="8" fill="#ffffff"/>
-                                <circle cx="-5" cy="-2" r="3.5" fill="#0f172a"/>
-                                <circle cx="4" cy="2" r="2.8" fill="#0f172a"/>
-                                <circle cx="14" cy="-3" r="4" fill="#0f172a"/>
-                                <rect x="-9" y="6" width="2.2" height="8" fill="#ffffff"/>
-                                <rect x="-4" y="7" width="2.2" height="7" fill="#ffffff"/>
-                                <rect x="4" y="7" width="2.2" height="7" fill="#ffffff"/>
-                                <rect x="8" y="6" width="2.2" height="8" fill="#ffffff"/>
-                            </g>
-
-                            <!-- Cipratan Susu & Gelas Susu -->
-                            <path d="M12,344 Q42,312 72,332 Q105,352 138,318 Q168,288 202,322 Q216,336 228,328 L228,366 L12,366 Z" fill="#ffffff"/>
-                            <path d="M132,292 L188,292 L180,356 L140,356 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity="0.85"/>
-                            <path d="M136,314 Q160,306 184,314 L179,354 L141,354 Z" fill="#ffffff"/>
-
-                            <!-- 3 Badge Biru -->
-                            <g transform="translate(142, 322)">
-                                <circle cx="0" cy="0" r="16" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
-                                <text x="0" y="-2" text-anchor="middle" font-size="4.8" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">KALSIUM</text>
-                                <text x="0" y="5" text-anchor="middle" font-size="4.8" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">&amp; FOSFOR</text>
-                            </g>
-                            <g transform="translate(182, 314)">
-                                <circle cx="0" cy="0" r="15" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
-                                <text x="0" y="-2" text-anchor="middle" font-size="4.2" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">SUSU SAPI</text>
-                                <text x="0" y="4.5" text-anchor="middle" font-size="4.2" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">SEGAR</text>
-                            </g>
-                            <g transform="translate(178, 346)">
-                                <circle cx="0" cy="0" r="14.5" fill="#0369a1" stroke="#ffffff" stroke-width="1.5"/>
-                                <text x="0" y="-2" text-anchor="middle" font-size="4.5" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">VITAMIN</text>
-                                <text x="0" y="4.5" text-anchor="middle" font-size="3.6" font-weight="700" fill="#e0f2fe" font-family="Inter, sans-serif">A,D,B1,B2,B6</text>
-                            </g>
-
-                            <!-- Bagian Bawah Biru 750 ml + Logo Halal -->
-                            <rect x="12" y="362" width="216" height="50" fill="url(#bottomBlue750)"/>
-                            <text x="26" y="384" font-size="14" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">SUSU UHT</text>
-                            <text x="26" y="402" font-size="13" font-weight="700" font-style="italic" fill="#e0f2fe" font-family="Inter, sans-serif">Full Cream</text>
-
-                            <line x1="126" y1="370" x2="126" y2="404" stroke="#bae6fd" stroke-width="1.2" opacity="0.7"/>
-                            <text x="136" y="385" font-size="15" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">750 ml</text>
-                            <text x="136" y="396" font-size="5.5" font-weight="600" fill="#e0f2fe" font-family="Inter, sans-serif">ISI BERSIH / NETTO</text>
-
-                            <!-- Logo Halal -->
-                            <g transform="translate(204, 387)">
-                                <circle cx="0" cy="0" r="13" fill="none" stroke="#ffffff" stroke-width="1.6"/>
-                                <text x="0" y="2.5" text-anchor="middle" font-size="5.8" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">HALAL</text>
-                            </g>
-
-                            <!-- Garis Dasar Gelap -->
-                            <rect x="12" y="410" width="216" height="6" rx="1" fill="#0f172a"/>
-                        </svg>
-
-                        <!-- Stempel Tanggal EXP Real-time (Menyatu Transparan di Atas Kotak Putih Kemasan 750ml) -->
-                        <div class="absolute top-[11.2%] left-[20%] w-[60%] h-[5.1%] flex items-center justify-center pointer-events-none">
-                            <span id="ed6Photo" class="block text-[6.5px] sm:text-[9.5px] font-black text-slate-950 font-mono tracking-tight leading-none bg-transparent opacity-90 whitespace-nowrap">-- -- --</span>
-                        </div>
+                <!-- Tanggal Expired & Produksi -->
+                <div class="shrink-0">
+                    <p class="text-[8.5px] sm:text-[10px] font-semibold text-slate-400 uppercase tracking-wider leading-none">Tanggal Expired</p>
+                    <h2 id="ed6Full" class="text-sm sm:text-2xl font-extrabold text-sky-950 mt-0.5 leading-tight truncate">--</h2>
+                    <div class="flex flex-wrap items-baseline gap-x-1.5">
+                        <p id="ed6Day" class="text-[10px] sm:text-xs font-semibold text-sky-600 leading-tight">--</p>
+                        <p class="text-[8.5px] sm:text-[10px] font-medium text-slate-500 leading-tight truncate">
+                            Prod: <strong class="text-sky-950"><span class="prod-day-text">-</span>, <span class="prod-date-text">-</span></strong>
+                        </p>
                     </div>
                 </div>
 
-                <!-- Kotak Ringkasan Bawah: Format Kemasan & H+1 Expired -->
-                <div class="rounded-xl sm:rounded-2xl bg-sky-50/70 border border-sky-200 p-2 sm:p-4 space-y-1.5 sm:space-y-3">
-                    <div class="flex items-center justify-between gap-1 sm:gap-3">
-                        <span class="text-[9px] sm:text-xs font-bold uppercase tracking-wider text-sky-700">Format Kemasan</span>
-                        <span id="ed6Short" class="text-[11px] sm:text-xl font-black font-mono tracking-wide sm:tracking-wider text-slate-900 whitespace-nowrap">-- -- --</span>
+                <!-- Area Preview Ilustrasi SVG 750ml Otomatis Menyesuaikan Sisa Tinggi -->
+                <div class="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden rounded-lg sm:rounded-xl border border-sky-200 bg-white p-1.5 sm:p-2">
+                    <svg viewBox="0 0 240 430" class="h-full w-auto max-w-full object-contain drop-shadow-sm select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Kemasan Susu UHT Full Cream 750ml">
+                        <defs>
+                            <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#94a3b8"/>
+                                <stop offset="30%" stop-color="#e2e8f0"/>
+                                <stop offset="65%" stop-color="#cbd5e1"/>
+                                <stop offset="100%" stop-color="#64748b"/>
+                            </linearGradient>
+                            <linearGradient id="bodyShade750" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#e2e8f0"/>
+                                <stop offset="8%" stop-color="#f8fafc"/>
+                                <stop offset="92%" stop-color="#f8fafc"/>
+                                <stop offset="100%" stop-color="#cbd5e1"/>
+                            </linearGradient>
+                            <linearGradient id="bottomBlue750" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#0369a1"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Tutup Ulir Abu-Abu -->
+                        <rect x="78" y="6" width="84" height="32" rx="6" fill="url(#capGrad)" stroke="#475569" stroke-width="1.5"/>
+                        <rect x="76" y="34" width="88" height="8" rx="3" fill="url(#capGrad)" stroke="#475569" stroke-width="1.2"/>
+                        <g stroke="#64748b" stroke-width="1.2" opacity="0.65">
+                            <line x1="88" y1="9" x2="88" y2="33"/>
+                            <line x1="99" y1="9" x2="99" y2="33"/>
+                            <line x1="110" y1="9" x2="110" y2="33"/>
+                            <line x1="120" y1="9" x2="120" y2="33"/>
+                            <line x1="130" y1="9" x2="130" y2="33"/>
+                            <line x1="141" y1="9" x2="141" y2="33"/>
+                            <line x1="152" y1="9" x2="152" y2="33"/>
+                        </g>
+                        <line x1="79" y1="21" x2="161" y2="21" stroke="#475569" stroke-width="1.2" opacity="0.6"/>
+
+                        <!-- Bahu Miring Hitam -->
+                        <path d="M22,42 L218,42 L228,108 L12,108 Z" fill="#0f172a"/>
+                        <path d="M22,42 L12,108 L46,84 Z" fill="#1e293b"/>
+                        <path d="M218,42 L228,108 L194,84 Z" fill="#1e293b"/>
+
+                        <!-- Kotak Putih Stempel EXP Atas + Teks Transparan Menyatu Langsung -->
+                        <rect x="46" y="48" width="148" height="22" rx="4" fill="#ffffff"/>
+                        <text id="ed6Photo" x="120" y="63.5" text-anchor="middle" font-size="14" font-weight="900" fill="#020617" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" letter-spacing="1.2" opacity="0.92">-- -- --</text>
+
+                        <!-- Badan Utama Kemasan -->
+                        <path d="M12,108 Q120,66 228,108 L228,412 L12,412 Z" fill="url(#bodyShade750)"/>
+
+                        <!-- Lencana Pilihan Lebih Sehat -->
+                        <g transform="translate(178, 92)">
+                            <circle cx="0" cy="0" r="24" fill="#ffffff" stroke="#16a34a" stroke-width="3.5"/>
+                            <circle cx="0" cy="0" r="19" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="2,1"/>
+                            <path d="M-9,1 L-3,7 L10,-7" fill="none" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="0" y="-12" text-anchor="middle" font-size="4.2" font-weight="800" fill="#166534" font-family="Inter, sans-serif">PILIHAN LEBIH SEHAT</text>
+                        </g>
+
+                        <!-- Bercak Hitam Sapi Kiri & Kanan -->
+                        <path d="M12,108 Q36,120 30,148 Q26,168 12,172 Z" fill="#0f172a"/>
+                        <path d="M12,210 Q48,205 52,238 Q56,268 12,276 Z" fill="#0f172a"/>
+                        <path d="M228,188 Q190,196 188,226 Q186,256 228,262 Z" fill="#0f172a"/>
+
+                        <!-- Logo Cimory (Tanpa Gunung dan Tanpa Bendera) -->
+                        <image
+                            href="https://smesta.umkm.go.id/storage/company/06ebaf4306562823d37da3071facc9d0/logo/32228.png"
+                            x="15"
+                            y="72"
+                            width="210"
+                            height="88"
+                            preserveAspectRatio="xMidYMid meet"
+                        />
+
+                        <!-- Teks made from FRESH MILK -->
+                        <text x="120" y="172" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="0.5">made from</text>
+                        <text x="120" y="201" text-anchor="middle" font-size="31" font-weight="900" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="1.2">FRESH</text>
+                        <text x="120" y="230" text-anchor="middle" font-size="31" font-weight="900" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="1.5">MILK</text>
+
+                        <!-- Pita & Teks Full Cream -->
+                        <path d="M40,256 Q120,242 200,256" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+                        <text x="120" y="274" text-anchor="middle" font-size="22" font-weight="900" font-style="italic" fill="#0f172a" font-family="Inter, sans-serif">Full Cream</text>
+                        <path d="M40,282 Q120,268 200,282" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+
+                        <!-- Padang Rumput Hijau -->
+                        <path d="M12,306 Q65,286 125,308 Q175,322 228,298 L228,365 L12,365 Z" fill="#65a30d"/>
+                        <path d="M12,324 Q70,308 132,328 Q182,340 228,320 L228,365 L12,365 Z" fill="#4d7c0f" opacity="0.45"/>
+
+                        <!-- Sapi Kecil -->
+                        <g transform="translate(58, 314) scale(0.8)">
+                            <ellipse cx="0" cy="0" rx="14" ry="8" fill="#ffffff"/>
+                            <circle cx="-5" cy="-2" r="3.5" fill="#0f172a"/>
+                            <circle cx="4" cy="2" r="2.8" fill="#0f172a"/>
+                            <circle cx="14" cy="-3" r="4" fill="#0f172a"/>
+                            <rect x="-9" y="6" width="2.2" height="8" fill="#ffffff"/>
+                            <rect x="-4" y="7" width="2.2" height="7" fill="#ffffff"/>
+                            <rect x="4" y="7" width="2.2" height="7" fill="#ffffff"/>
+                            <rect x="8" y="6" width="2.2" height="8" fill="#ffffff"/>
+                        </g>
+
+                        <!-- Cipratan Susu & Gelas Susu -->
+                        <path d="M12,344 Q42,312 72,332 Q105,352 138,318 Q168,288 202,322 Q216,336 228,328 L228,366 L12,366 Z" fill="#ffffff"/>
+                        <path d="M132,292 L188,292 L180,356 L140,356 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" opacity="0.85"/>
+                        <path d="M136,314 Q160,306 184,314 L179,354 L141,354 Z" fill="#ffffff"/>
+
+                        <!-- 3 Badge Biru -->
+                        <g transform="translate(142, 322)">
+                            <circle cx="0" cy="0" r="16" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+                            <text x="0" y="-2" text-anchor="middle" font-size="4.8" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">KALSIUM</text>
+                            <text x="0" y="5" text-anchor="middle" font-size="4.8" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">&amp; FOSFOR</text>
+                        </g>
+                        <g transform="translate(182, 314)">
+                            <circle cx="0" cy="0" r="15" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>
+                            <text x="0" y="-2" text-anchor="middle" font-size="4.2" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">SUSU SAPI</text>
+                            <text x="0" y="4.5" text-anchor="middle" font-size="4.2" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">SEGAR</text>
+                        </g>
+                        <g transform="translate(178, 346)">
+                            <circle cx="0" cy="0" r="14.5" fill="#0369a1" stroke="#ffffff" stroke-width="1.5"/>
+                            <text x="0" y="-2" text-anchor="middle" font-size="4.5" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">VITAMIN</text>
+                            <text x="0" y="4.5" text-anchor="middle" font-size="3.6" font-weight="700" fill="#e0f2fe" font-family="Inter, sans-serif">A,D,B1,B2,B6</text>
+                        </g>
+
+                        <!-- Bagian Bawah Biru 750 ml + Logo Halal -->
+                        <rect x="12" y="362" width="216" height="50" fill="url(#bottomBlue750)"/>
+                        <text x="26" y="384" font-size="14" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">SUSU UHT</text>
+                        <text x="26" y="402" font-size="13" font-weight="700" font-style="italic" fill="#e0f2fe" font-family="Inter, sans-serif">Full Cream</text>
+
+                        <line x1="126" y1="370" x2="126" y2="404" stroke="#bae6fd" stroke-width="1.2" opacity="0.7"/>
+                        <text x="136" y="385" font-size="15" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">750 ml</text>
+                        <text x="136" y="396" font-size="5.5" font-weight="600" fill="#e0f2fe" font-family="Inter, sans-serif">ISI BERSIH / NETTO</text>
+
+                        <!-- Logo Halal -->
+                        <g transform="translate(204, 387)">
+                            <circle cx="0" cy="0" r="13" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+                            <text x="0" y="2.5" text-anchor="middle" font-size="5.8" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">HALAL</text>
+                        </g>
+
+                        <!-- Garis Dasar Gelap -->
+                        <rect x="12" y="410" width="216" height="6" rx="1" fill="#0f172a"/>
+                    </svg>
+                </div>
+
+                <!-- Kotak Ringkas Format Kemasan & H+1 Expired -->
+                <div class="shrink-0 rounded-lg sm:rounded-xl bg-sky-50/80 border border-sky-200 px-2 py-1.5 sm:px-3 sm:py-2 space-y-1 sm:space-y-1.5">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-sky-700 truncate">Format Kemasan</span>
+                        <span id="ed6Short" class="text-xs sm:text-base font-black font-mono tracking-wider text-slate-900 whitespace-nowrap">-- -- --</span>
                     </div>
-                    <div class="border-t border-sky-200/80 pt-1.5 sm:pt-3 flex items-center justify-between gap-1 sm:gap-3">
-                        <span class="inline-flex items-center gap-1 text-[9px] sm:text-xs font-bold uppercase tracking-wider text-amber-700">
-                            <svg class="w-3 h-3 sm:w-4 sm:h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <div class="border-t border-sky-200/80 pt-1 sm:pt-1.5 flex items-center justify-between gap-1">
+                        <span class="inline-flex items-center gap-1 text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-amber-700 truncate">
+                            <svg class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                             </svg>
                             H+1 Expired
                         </span>
-                        <span id="ed6PlusOne" class="text-[11px] sm:text-xl font-black font-mono tracking-wide sm:tracking-wider text-slate-900 whitespace-nowrap">-- -- --</span>
+                        <span id="ed6PlusOne" class="text-xs sm:text-base font-black font-mono tracking-wider text-slate-900 whitespace-nowrap">-- -- --</span>
                     </div>
                 </div>
             </article>
 
-            <!-- Kartu 2: 9 Bulan • Semua Rasa -->
-            <article id="card9" class="min-w-0 bg-white rounded-2xl sm:rounded-3xl shadow-sm border-2 border-blue-200 p-2.5 sm:p-6 flex flex-col gap-2.5 sm:gap-5">
+            <!-- Kartu Kanan: 9 Bulan • Semua Rasa -->
+            <article id="card9" class="min-w-0 min-h-0 bg-white rounded-xl sm:rounded-2xl shadow-sm border-2 border-blue-200 p-2 sm:p-3.5 flex flex-col gap-1.5 sm:gap-2 overflow-hidden">
                 <!-- Header Kartu -->
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-1.5 sm:gap-3">
+                <div class="shrink-0 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
                     <div class="min-w-0">
-                        <div class="inline-flex items-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-blue-100 text-blue-800 text-[9px] sm:text-xs font-extrabold uppercase tracking-wide max-w-full">
-                            <svg class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <div class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[8.5px] sm:text-[11px] font-extrabold uppercase tracking-wide max-w-full">
+                            <svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                             </svg>
                             <span class="truncate">9 Bulan • Semua Rasa</span>
                         </div>
-                        <p class="text-[9.5px] sm:text-xs font-semibold text-slate-500 mt-1 leading-snug">125ml, 225ml, 250ml &amp; 750ml varian lain</p>
+                        <p class="text-[8.5px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight truncate">125ml, 225ml, 250ml &amp; 750ml varian lain</p>
                     </div>
-                    <span id="days9" class="self-start shrink-0 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full bg-slate-100 text-slate-700 text-[9.5px] sm:text-xs font-bold">
+                    <span id="days9" class="self-start shrink-0 px-1.5 sm:px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[8.5px] sm:text-[10px] font-bold whitespace-nowrap">
                         -- Hari
                     </span>
                 </div>
 
-                <!-- Info Tanggal Expired & Produksi (flex-1 agar kotak preview sejajar horizontal) -->
-                <div class="flex-1 min-w-0">
-                    <p class="text-[9.5px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">Tanggal Expired</p>
-                    <h2 id="ed9Full" class="text-[15px] sm:text-3xl font-extrabold text-blue-950 mt-0.5 sm:mt-1 leading-tight break-words">--</h2>
-                    <p id="ed9Day" class="text-[11px] sm:text-sm font-semibold text-blue-600 mt-0.5">--</p>
-                    <p class="text-[9.5px] sm:text-xs font-medium text-slate-500 mt-1 sm:mt-1.5 leading-snug">
-                        Produksi: <strong class="text-blue-950"><span class="prod-day-text">-</span>, <span class="prod-date-text">-</span></strong>
-                    </p>
-                </div>
-
-                <!-- Preview Ilustrasi Kemasan 250ml (Tinggi Sama Persis di Mobile & Desktop) -->
-                <div class="relative rounded-xl sm:rounded-2xl overflow-hidden border border-blue-200 bg-white flex items-center justify-center p-2 sm:p-4 h-[190px] sm:h-[270px] mt-auto">
-                    <div class="relative h-full w-auto max-w-full flex items-center justify-center select-none">
-                        <svg viewBox="0 0 210 430" class="h-full w-auto max-w-full object-contain drop-shadow-md" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Kemasan Susu UHT Bebas Laktosa 250ml">
-                            <defs>
-                                <linearGradient id="bodyShade250" x1="0" y1="0" x2="1" y2="0">
-                                    <stop offset="0%" stop-color="#e0f2fe"/>
-                                    <stop offset="10%" stop-color="#f8fafc"/>
-                                    <stop offset="90%" stop-color="#f8fafc"/>
-                                    <stop offset="100%" stop-color="#dbeafe"/>
-                                </linearGradient>
-                                <linearGradient id="bottomBlue250" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#0284c7"/>
-                                    <stop offset="100%" stop-color="#1d4ed8"/>
-                                </linearGradient>
-                            </defs>
-
-                            <!-- Tutup Atas Rata (Tanpa Tutup Ulir) -->
-                            <rect x="14" y="10" width="182" height="26" rx="4" fill="#1e40af"/>
-                            <line x1="14" y1="23" x2="196" y2="23" stroke="#1e3a8a" stroke-width="1"/>
-                            <!-- Kotak Putih Stempel EXP di Bagian Atas -->
-                            <rect x="26" y="14" width="98" height="16" rx="2.5" fill="#ffffff"/>
-                            <!-- Lingkaran Lubang Sedotan -->
-                            <circle cx="164" cy="22" r="6" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
-
-                            <!-- Strip Atas Hitam/Navy Polos (Tanpa Teks "Bebas Laktosa") -->
-                            <rect x="14" y="34" width="182" height="30" fill="#0f172a"/>
-
-                            <!-- Badan Utama Ramping -->
-                            <path d="M14,64 Q105,36 196,64 L196,412 L14,412 Z" fill="url(#bodyShade250)"/>
-
-                            <!-- Lencana Pilihan Lebih Sehat -->
-                            <g transform="translate(158, 78)">
-                                <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#16a34a" stroke-width="3.2"/>
-                                <circle cx="0" cy="0" r="17.5" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="2,1"/>
-                                <path d="M-8,1 L-2.5,6.5 L9,-6.5" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                                <text x="0" y="-10.5" text-anchor="middle" font-size="3.8" font-weight="800" fill="#166534" font-family="Inter, sans-serif">PILIHAN LEBIH SEHAT</text>
-                            </g>
-
-                            <!-- Bercak Hitam Sapi Kiri & Kanan -->
-                            <path d="M14,198 Q40,196 42,226 Q44,252 14,258 Z" fill="#0f172a"/>
-                            <path d="M196,178 Q168,186 168,214 Q168,242 196,246 Z" fill="#0f172a"/>
-
-                            <!-- Logo Cimory (Tanpa Gunung & Bendera) -->
-                            <image
-                                href="https://smesta.umkm.go.id/storage/company/06ebaf4306562823d37da3071facc9d0/logo/32228.png"
-                                x="10"
-                                y="62"
-                                width="190"
-                                height="82"
-                                preserveAspectRatio="xMidYMid meet"
-                            />
-
-                            <!-- Teks made from FRESH MILK -->
-                            <text x="105" y="164" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="0.4">made from</text>
-                            <text x="105" y="191" text-anchor="middle" font-size="28" font-weight="900" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="1">FRESH</text>
-                            <text x="105" y="218" text-anchor="middle" font-size="28" font-weight="900" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="1.2">MILK</text>
-
-                            <!-- Pita & Teks Bebas Laktosa -->
-                            <path d="M32,244 Q105,232 178,244" fill="none" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round"/>
-                            <text x="105" y="262" text-anchor="middle" font-size="18.5" font-weight="900" font-style="italic" fill="#0f172a" font-family="Inter, sans-serif">Bebas Laktosa</text>
-                            <path d="M32,270 Q105,258 178,270" fill="none" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round"/>
-
-                            <!-- Padang Rumput Hijau -->
-                            <path d="M14,302 Q58,284 108,304 Q154,320 196,296 L196,364 L14,364 Z" fill="#65a30d"/>
-                            <path d="M14,320 Q62,306 114,324 Q160,336 196,316 L196,364 L14,364 Z" fill="#4d7c0f" opacity="0.45"/>
-
-                            <!-- Sapi Kecil -->
-                            <g transform="translate(48, 314) scale(0.75)">
-                                <ellipse cx="0" cy="0" rx="14" ry="8" fill="#ffffff"/>
-                                <circle cx="-5" cy="-2" r="3.5" fill="#0f172a"/>
-                                <circle cx="4" cy="2" r="2.8" fill="#0f172a"/>
-                                <circle cx="14" cy="-3" r="4" fill="#0f172a"/>
-                                <rect x="-9" y="6" width="2.2" height="8" fill="#ffffff"/>
-                                <rect x="-4" y="7" width="2.2" height="7" fill="#ffffff"/>
-                                <rect x="4" y="7" width="2.2" height="7" fill="#ffffff"/>
-                                <rect x="8" y="6" width="2.2" height="8" fill="#ffffff"/>
-                            </g>
-
-                            <!-- Cipratan Susu -->
-                            <path d="M14,342 Q40,312 68,332 Q96,352 126,318 Q154,290 178,322 Q188,334 196,328 L196,364 L14,364 Z" fill="#ffffff"/>
-
-                            <!-- 3 Badge Biru -->
-                            <g transform="translate(120, 320)">
-                                <circle cx="0" cy="0" r="14.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
-                                <text x="0" y="-1.8" text-anchor="middle" font-size="4.4" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">KALSIUM</text>
-                                <text x="0" y="4.5" text-anchor="middle" font-size="4.4" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">&amp; FOSFOR</text>
-                            </g>
-                            <g transform="translate(158, 312)">
-                                <circle cx="0" cy="0" r="13.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
-                                <text x="0" y="-1.8" text-anchor="middle" font-size="3.9" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">SUSU SAPI</text>
-                                <text x="0" y="4.2" text-anchor="middle" font-size="3.9" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">SEGAR</text>
-                            </g>
-                            <g transform="translate(154, 344)">
-                                <circle cx="0" cy="0" r="13.5" fill="#0369a1" stroke="#ffffff" stroke-width="1.4"/>
-                                <text x="0" y="-1.8" text-anchor="middle" font-size="4.2" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">VITAMIN</text>
-                                <text x="0" y="4.2" text-anchor="middle" font-size="3.3" font-weight="700" fill="#e0f2fe" font-family="Inter, sans-serif">A,D,B1,B2,B6</text>
-                            </g>
-
-                            <!-- Bagian Bawah Biru 250 ml + Logo Halal -->
-                            <rect x="14" y="362" width="182" height="50" fill="url(#bottomBlue250)"/>
-                            <text x="24" y="384" font-size="12.5" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">SUSU UHT</text>
-                            <text x="24" y="401" font-size="10.5" font-weight="700" font-style="italic" fill="#e0f2fe" font-family="Inter, sans-serif">Bebas Laktosa</text>
-
-                            <line x1="112" y1="370" x2="112" y2="404" stroke="#bae6fd" stroke-width="1.2" opacity="0.7"/>
-                            <text x="120" y="385" font-size="13.5" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">250 ml</text>
-                            <text x="120" y="396" font-size="4.8" font-weight="600" fill="#e0f2fe" font-family="Inter, sans-serif">ISI BERSIH / NETTO</text>
-
-                            <!-- Logo Halal -->
-                            <g transform="translate(178, 387)">
-                                <circle cx="0" cy="0" r="11.5" fill="none" stroke="#ffffff" stroke-width="1.5"/>
-                                <text x="0" y="2.2" text-anchor="middle" font-size="5" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">HALAL</text>
-                            </g>
-
-                            <!-- Garis Dasar Gelap -->
-                            <rect x="14" y="410" width="182" height="6" rx="1" fill="#0f172a"/>
-                        </svg>
-
-                        <!-- Stempel Tanggal EXP Real-time (Menyatu Transparan di Atas Kotak Putih Kemasan 250ml) -->
-                        <div class="absolute top-[3.3%] left-[12.5%] w-[46.5%] h-[3.7%] flex items-center justify-center pointer-events-none">
-                            <span id="ed9Photo" class="block text-[5.5px] sm:text-[8px] font-black text-slate-950 font-mono tracking-tight leading-none bg-transparent opacity-90 whitespace-nowrap">-- -- --</span>
-                        </div>
+                <!-- Tanggal Expired & Produksi -->
+                <div class="shrink-0">
+                    <p class="text-[8.5px] sm:text-[10px] font-semibold text-slate-400 uppercase tracking-wider leading-none">Tanggal Expired</p>
+                    <h2 id="ed9Full" class="text-sm sm:text-2xl font-extrabold text-blue-950 mt-0.5 leading-tight truncate">--</h2>
+                    <div class="flex flex-wrap items-baseline gap-x-1.5">
+                        <p id="ed9Day" class="text-[10px] sm:text-xs font-semibold text-blue-600 leading-tight">--</p>
+                        <p class="text-[8.5px] sm:text-[10px] font-medium text-slate-500 leading-tight truncate">
+                            Prod: <strong class="text-blue-950"><span class="prod-day-text">-</span>, <span class="prod-date-text">-</span></strong>
+                        </p>
                     </div>
                 </div>
 
-                <!-- Kotak Ringkasan Bawah: Format Kemasan & H+1 Expired -->
-                <div class="rounded-xl sm:rounded-2xl bg-blue-50/70 border border-blue-200 p-2 sm:p-4 space-y-1.5 sm:space-y-3">
-                    <div class="flex items-center justify-between gap-1 sm:gap-3">
-                        <span class="text-[9px] sm:text-xs font-bold uppercase tracking-wider text-blue-700">Format Kemasan</span>
-                        <span id="ed9Short" class="text-[11px] sm:text-xl font-black font-mono tracking-wide sm:tracking-wider text-slate-900 whitespace-nowrap">-- -- --</span>
+                <!-- Area Preview Ilustrasi SVG 250ml Otomatis Menyesuaikan Sisa Tinggi -->
+                <div class="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden rounded-lg sm:rounded-xl border border-blue-200 bg-white p-1.5 sm:p-2">
+                    <svg viewBox="0 0 210 430" class="h-full w-auto max-w-full object-contain drop-shadow-sm select-none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Kemasan Susu UHT Bebas Laktosa 250ml">
+                        <defs>
+                            <linearGradient id="bodyShade250" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#e0f2fe"/>
+                                <stop offset="10%" stop-color="#f8fafc"/>
+                                <stop offset="90%" stop-color="#f8fafc"/>
+                                <stop offset="100%" stop-color="#dbeafe"/>
+                            </linearGradient>
+                            <linearGradient id="bottomBlue250" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#1d4ed8"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Tutup Atas Rata Tanpa Tutup Ulir -->
+                        <rect x="14" y="10" width="182" height="26" rx="4" fill="#1e40af"/>
+                        <line x1="14" y1="23" x2="196" y2="23" stroke="#1e3a8a" stroke-width="1"/>
+                        <!-- Kotak Putih Stempel EXP Atas + Teks Transparan Menyatu Langsung -->
+                        <rect x="26" y="14" width="98" height="16" rx="2.5" fill="#ffffff"/>
+                        <text id="ed9Photo" x="75" y="25.5" text-anchor="middle" font-size="11" font-weight="900" fill="#020617" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" letter-spacing="0.9" opacity="0.92">-- -- --</text>
+                        <!-- Lingkaran Lubang Sedotan -->
+                        <circle cx="164" cy="22" r="6" fill="#cbd5e1" stroke="#475569" stroke-width="1"/>
+
+                        <!-- Strip Hitam Atas Polos (Tanpa Teks Bebas Laktosa) -->
+                        <rect x="14" y="34" width="182" height="30" fill="#0f172a"/>
+
+                        <!-- Badan Utama Ramping -->
+                        <path d="M14,64 Q105,36 196,64 L196,412 L14,412 Z" fill="url(#bodyShade250)"/>
+
+                        <!-- Lencana Pilihan Lebih Sehat -->
+                        <g transform="translate(158, 78)">
+                            <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#16a34a" stroke-width="3.2"/>
+                            <circle cx="0" cy="0" r="17.5" fill="none" stroke="#16a34a" stroke-width="1" stroke-dasharray="2,1"/>
+                            <path d="M-8,1 L-2.5,6.5 L9,-6.5" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="0" y="-10.5" text-anchor="middle" font-size="3.8" font-weight="800" fill="#166534" font-family="Inter, sans-serif">PILIHAN LEBIH SEHAT</text>
+                        </g>
+
+                        <!-- Bercak Hitam Sapi Kiri & Kanan -->
+                        <path d="M14,198 Q40,196 42,226 Q44,252 14,258 Z" fill="#0f172a"/>
+                        <path d="M196,178 Q168,186 168,214 Q168,242 196,246 Z" fill="#0f172a"/>
+
+                        <!-- Logo Cimory (Tanpa Gunung dan Tanpa Bendera) -->
+                        <image
+                            href="https://smesta.umkm.go.id/storage/company/06ebaf4306562823d37da3071facc9d0/logo/32228.png"
+                            x="10"
+                            y="62"
+                            width="190"
+                            height="82"
+                            preserveAspectRatio="xMidYMid meet"
+                        />
+
+                        <!-- Teks made from FRESH MILK -->
+                        <text x="105" y="164" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="0.4">made from</text>
+                        <text x="105" y="191" text-anchor="middle" font-size="28" font-weight="900" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="1">FRESH</text>
+                        <text x="105" y="218" text-anchor="middle" font-size="28" font-weight="900" fill="#0f172a" font-family="Inter, sans-serif" letter-spacing="1.2">MILK</text>
+
+                        <!-- Pita & Teks Bebas Laktosa -->
+                        <path d="M32,244 Q105,232 178,244" fill="none" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round"/>
+                        <text x="105" y="262" text-anchor="middle" font-size="18.5" font-weight="900" font-style="italic" fill="#0f172a" font-family="Inter, sans-serif">Bebas Laktosa</text>
+                        <path d="M32,270 Q105,258 178,270" fill="none" stroke="#1d4ed8" stroke-width="3.2" stroke-linecap="round"/>
+
+                        <!-- Padang Rumput Hijau -->
+                        <path d="M14,302 Q58,284 108,304 Q154,320 196,296 L196,364 L14,364 Z" fill="#65a30d"/>
+                        <path d="M14,320 Q62,306 114,324 Q160,336 196,316 L196,364 L14,364 Z" fill="#4d7c0f" opacity="0.45"/>
+
+                        <!-- Sapi Kecil -->
+                        <g transform="translate(48, 314) scale(0.75)">
+                            <ellipse cx="0" cy="0" rx="14" ry="8" fill="#ffffff"/>
+                            <circle cx="-5" cy="-2" r="3.5" fill="#0f172a"/>
+                            <circle cx="4" cy="2" r="2.8" fill="#0f172a"/>
+                            <circle cx="14" cy="-3" r="4" fill="#0f172a"/>
+                            <rect x="-9" y="6" width="2.2" height="8" fill="#ffffff"/>
+                            <rect x="-4" y="7" width="2.2" height="7" fill="#ffffff"/>
+                            <rect x="4" y="7" width="2.2" height="7" fill="#ffffff"/>
+                            <rect x="8" y="6" width="2.2" height="8" fill="#ffffff"/>
+                        </g>
+
+                        <!-- Cipratan Susu -->
+                        <path d="M14,342 Q40,312 68,332 Q96,352 126,318 Q154,290 178,322 Q188,334 196,328 L196,364 L14,364 Z" fill="#ffffff"/>
+
+                        <!-- 3 Badge Biru -->
+                        <g transform="translate(120, 320)">
+                            <circle cx="0" cy="0" r="14.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+                            <text x="0" y="-1.8" text-anchor="middle" font-size="4.4" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">KALSIUM</text>
+                            <text x="0" y="4.5" text-anchor="middle" font-size="4.4" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">&amp; FOSFOR</text>
+                        </g>
+                        <g transform="translate(158, 312)">
+                            <circle cx="0" cy="0" r="13.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.4"/>
+                            <text x="0" y="-1.8" text-anchor="middle" font-size="3.9" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">SUSU SAPI</text>
+                            <text x="0" y="4.2" text-anchor="middle" font-size="3.9" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">SEGAR</text>
+                        </g>
+                        <g transform="translate(154, 344)">
+                            <circle cx="0" cy="0" r="13.5" fill="#0369a1" stroke="#ffffff" stroke-width="1.4"/>
+                            <text x="0" y="-1.8" text-anchor="middle" font-size="4.2" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">VITAMIN</text>
+                            <text x="0" y="4.2" text-anchor="middle" font-size="3.3" font-weight="700" fill="#e0f2fe" font-family="Inter, sans-serif">A,D,B1,B2,B6</text>
+                        </g>
+
+                        <!-- Bagian Bawah Biru 250 ml + Logo Halal -->
+                        <rect x="14" y="362" width="182" height="50" fill="url(#bottomBlue250)"/>
+                        <text x="24" y="384" font-size="12.5" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">SUSU UHT</text>
+                        <text x="24" y="401" font-size="10.5" font-weight="700" font-style="italic" fill="#e0f2fe" font-family="Inter, sans-serif">Bebas Laktosa</text>
+
+                        <line x1="112" y1="370" x2="112" y2="404" stroke="#bae6fd" stroke-width="1.2" opacity="0.7"/>
+                        <text x="120" y="385" font-size="13.5" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">250 ml</text>
+                        <text x="120" y="396" font-size="4.8" font-weight="600" fill="#e0f2fe" font-family="Inter, sans-serif">ISI BERSIH / NETTO</text>
+
+                        <!-- Logo Halal -->
+                        <g transform="translate(178, 387)">
+                            <circle cx="0" cy="0" r="11.5" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+                            <text x="0" y="2.2" text-anchor="middle" font-size="5" font-weight="900" fill="#ffffff" font-family="Inter, sans-serif">HALAL</text>
+                        </g>
+
+                        <!-- Garis Dasar Gelap -->
+                        <rect x="14" y="410" width="182" height="6" rx="1" fill="#0f172a"/>
+                    </svg>
+                </div>
+
+                <!-- Kotak Ringkas Format Kemasan & H+1 Expired -->
+                <div class="shrink-0 rounded-lg sm:rounded-xl bg-blue-50/80 border border-blue-200 px-2 py-1.5 sm:px-3 sm:py-2 space-y-1 sm:space-y-1.5">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-blue-700 truncate">Format Kemasan</span>
+                        <span id="ed9Short" class="text-xs sm:text-base font-black font-mono tracking-wider text-slate-900 whitespace-nowrap">-- -- --</span>
                     </div>
-                    <div class="border-t border-blue-200/80 pt-1.5 sm:pt-3 flex items-center justify-between gap-1 sm:gap-3">
-                        <span class="inline-flex items-center gap-1 text-[9px] sm:text-xs font-bold uppercase tracking-wider text-amber-700">
-                            <svg class="w-3 h-3 sm:w-4 sm:h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <div class="border-t border-blue-200/80 pt-1 sm:pt-1.5 flex items-center justify-between gap-1">
+                        <span class="inline-flex items-center gap-1 text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-amber-700 truncate">
+                            <svg class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                             </svg>
                             H+1 Expired
                         </span>
-                        <span id="ed9PlusOne" class="text-[11px] sm:text-xl font-black font-mono tracking-wide sm:tracking-wider text-slate-900 whitespace-nowrap">-- -- --</span>
+                        <span id="ed9PlusOne" class="text-xs sm:text-base font-black font-mono tracking-wider text-slate-900 whitespace-nowrap">-- -- --</span>
                     </div>
                 </div>
             </article>
@@ -497,53 +494,57 @@
         }
 
         /**
-         * Menghitung dan memperbarui seluruh elemen tanggal pada kedua kartu
+         * Menghitung dan memperbarui seluruh elemen tanggal pada kedua kartu & SVG
          */
         function calculate() {
-            const val = prodDateInput.value;
-            if (!val) return;
+            try {
+                const val = prodDateInput.value;
+                if (!val) return;
 
-            const parts = val.split('-').map(Number);
-            if (parts.length !== 3 || parts.some(isNaN)) return;
+                const parts = val.split('-').map(Number);
+                if (parts.length !== 3 || parts.some(isNaN)) return;
 
-            const prodDate = new Date(parts[0], parts[1] - 1, parts[2]);
-            const prodInfo = formatDateInfo(prodDate);
+                const prodDate = new Date(parts[0], parts[1] - 1, parts[2]);
+                const prodInfo = formatDateInfo(prodDate);
 
-            // Hitung 6 Bulan & H+1
-            const ed6Date = addMonthsSafe(prodDate, 6);
-            const ed6PlusOneDate = new Date(ed6Date.getFullYear(), ed6Date.getMonth(), ed6Date.getDate() + 1);
-            const ed6 = formatDateInfo(ed6Date, prodDate);
-            const ed6PlusOne = formatDateInfo(ed6PlusOneDate);
+                // Hitung 6 Bulan & H+1
+                const ed6Date = addMonthsSafe(prodDate, 6);
+                const ed6PlusOneDate = new Date(ed6Date.getFullYear(), ed6Date.getMonth(), ed6Date.getDate() + 1);
+                const ed6 = formatDateInfo(ed6Date, prodDate);
+                const ed6PlusOne = formatDateInfo(ed6PlusOneDate);
 
-            // Hitung 9 Bulan & H+1
-            const ed9Date = addMonthsSafe(prodDate, 9);
-            const ed9PlusOneDate = new Date(ed9Date.getFullYear(), ed9Date.getMonth(), ed9Date.getDate() + 1);
-            const ed9 = formatDateInfo(ed9Date, prodDate);
-            const ed9PlusOne = formatDateInfo(ed9PlusOneDate);
+                // Hitung 9 Bulan & H+1
+                const ed9Date = addMonthsSafe(prodDate, 9);
+                const ed9PlusOneDate = new Date(ed9Date.getFullYear(), ed9Date.getMonth(), ed9Date.getDate() + 1);
+                const ed9 = formatDateInfo(ed9Date, prodDate);
+                const ed9PlusOne = formatDateInfo(ed9PlusOneDate);
 
-            // Update teks tanggal produksi di dalam kedua kartu
-            document.querySelectorAll('.prod-day-text').forEach(el => {
-                el.textContent = prodInfo.dayName;
-            });
-            document.querySelectorAll('.prod-date-text').forEach(el => {
-                el.textContent = prodInfo.full;
-            });
+                // Update teks tanggal produksi di kedua kartu
+                document.querySelectorAll('.prod-day-text').forEach(el => {
+                    el.textContent = prodInfo.dayName;
+                });
+                document.querySelectorAll('.prod-date-text').forEach(el => {
+                    el.textContent = prodInfo.full;
+                });
 
-            // Update Kartu 6 Bulan
-            document.getElementById('ed6Full').textContent = ed6.full;
-            document.getElementById('ed6Day').textContent = ed6.dayName;
-            document.getElementById('ed6Short').textContent = ed6.short;
-            document.getElementById('ed6Photo').textContent = ed6.short;
-            document.getElementById('days6').textContent = `${ed6.days} Hari`;
-            document.getElementById('ed6PlusOne').textContent = ed6PlusOne.short;
+                // Update Kartu 6 Bulan & Stempel SVG 750ml
+                document.getElementById('ed6Full').textContent = ed6.full;
+                document.getElementById('ed6Day').textContent = ed6.dayName;
+                document.getElementById('ed6Short').textContent = ed6.short;
+                document.getElementById('ed6Photo').textContent = ed6.short;
+                document.getElementById('days6').textContent = `${ed6.days} Hari`;
+                document.getElementById('ed6PlusOne').textContent = ed6PlusOne.short;
 
-            // Update Kartu 9 Bulan
-            document.getElementById('ed9Full').textContent = ed9.full;
-            document.getElementById('ed9Day').textContent = ed9.dayName;
-            document.getElementById('ed9Short').textContent = ed9.short;
-            document.getElementById('ed9Photo').textContent = ed9.short;
-            document.getElementById('days9').textContent = `${ed9.days} Hari`;
-            document.getElementById('ed9PlusOne').textContent = ed9PlusOne.short;
+                // Update Kartu 9 Bulan & Stempel SVG 250ml
+                document.getElementById('ed9Full').textContent = ed9.full;
+                document.getElementById('ed9Day').textContent = ed9.dayName;
+                document.getElementById('ed9Short').textContent = ed9.short;
+                document.getElementById('ed9Photo').textContent = ed9.short;
+                document.getElementById('days9').textContent = `${ed9.days} Hari`;
+                document.getElementById('ed9PlusOne').textContent = ed9PlusOne.short;
+            } catch (err) {
+                console.error('Gagal menghitung tanggal expired:', err);
+            }
         }
 
         /**
