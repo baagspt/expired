@@ -26,40 +26,40 @@
     <div class="flex-1 min-h-0 w-full max-w-5xl mx-auto px-2 py-2 sm:px-4 sm:py-3 flex flex-col gap-2 sm:gap-3 overflow-hidden">
         <!-- Header Ringkas -->
         <header class="shrink-0 text-center">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[10px] sm:text-xs font-bold tracking-wide uppercase mb-0.5 break-words whitespace-normal leading-tight">
-                <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[9px] sm:text-xs font-bold tracking-wide uppercase mb-0.5 break-words whitespace-normal leading-tight">
+                <svg class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
                 Quality Control • CIMORY UHT
             </div>
-            <h1 class="text-base sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-tight break-words whitespace-normal">
+            <h1 class="text-sm sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-tight break-words whitespace-normal">
                 Cek Expired UHT
             </h1>
         </header>
 
         <!-- Panel Input Tanggal Produksi -->
-        <section class="shrink-0 bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200 p-2 sm:p-3">
+        <section class="shrink-0 bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200 p-1.5 sm:p-3">
             <div class="flex flex-col sm:flex-row sm:items-end gap-1.5 sm:gap-2.5">
                 <div class="flex flex-1 items-end gap-1.5 sm:gap-2 min-w-0">
                     <div class="flex-1 min-w-0">
-                        <label for="prodDate" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1 leading-tight break-words whitespace-normal">
+                        <label for="prodDate" class="block text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1 leading-tight break-words whitespace-normal">
                             Tanggal Produksi
                         </label>
                         <input
                             type="date"
                             id="prodDate"
-                            class="w-full h-9 sm:h-10 rounded-lg sm:rounded-xl border border-slate-300 bg-slate-50 px-2 sm:px-3 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+                            class="w-full h-8 sm:h-10 rounded-lg sm:rounded-xl border border-slate-300 bg-slate-50 px-2 sm:px-3 text-[11px] sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
                         >
                     </div>
 
                     <!-- Pilihan Nomor Mesin (1, 2, 4 untuk 9 Bulan; 750ml tetap 3) -->
-                    <div class="w-16 sm:w-20 shrink-0">
-                        <label for="machineSelect" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1 leading-tight truncate">
+                    <div class="w-14 sm:w-20 shrink-0">
+                        <label for="machineSelect" class="block text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1 leading-tight truncate">
                             Mesin
                         </label>
                         <select
                             id="machineSelect"
-                            class="w-full h-9 sm:h-10 rounded-lg sm:rounded-xl border border-slate-300 bg-slate-50 px-1.5 sm:px-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition cursor-pointer"
+                            class="w-full h-8 sm:h-10 rounded-lg sm:rounded-xl border border-slate-300 bg-slate-50 px-1.5 sm:px-2 text-[11px] sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition cursor-pointer"
                         >
                             <option value="1" selected>1</option>
                             <option value="2">2</option>
@@ -68,8 +68,8 @@
                     </div>
 
                     <!-- Input Kode Planning (AA) -->
-                    <div class="w-16 sm:w-20 shrink-0">
-                        <label for="planInput" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1 leading-tight truncate">
+                    <div class="w-14 sm:w-20 shrink-0">
+                        <label for="planInput" class="block text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1 leading-tight truncate">
                             Kode
                         </label>
                         <input
@@ -78,31 +78,31 @@
                             value="AA"
                             maxlength="4"
                             placeholder="AA"
-                            class="w-full h-9 sm:h-10 rounded-lg sm:rounded-xl border border-slate-300 bg-slate-50 px-2 text-xs sm:text-sm font-bold font-mono uppercase text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+                            class="w-full h-8 sm:h-10 rounded-lg sm:rounded-xl border border-slate-300 bg-slate-50 px-1.5 sm:px-2 text-[11px] sm:text-sm font-bold font-mono uppercase text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
                         >
                     </div>
                 </div>
 
                 <!-- 3 Tombol Cepat Tanggal (Sejajar grid-cols-3) -->
-                <div class="grid grid-cols-3 gap-1.5 sm:gap-2 w-full sm:w-auto shrink-0">
+                <div class="grid grid-cols-3 gap-1 sm:gap-2 w-full sm:w-auto shrink-0">
                     <button
                         type="button"
                         onclick="setRelativeDate(-1)"
-                        class="h-8 sm:h-10 px-2 sm:px-3.5 rounded-lg sm:rounded-xl border border-slate-200 bg-white hover:bg-slate-100 active:bg-slate-200 text-[11px] sm:text-xs font-semibold text-slate-700 transition cursor-pointer text-center leading-tight break-words whitespace-normal"
+                        class="h-7 sm:h-10 px-1.5 sm:px-3.5 rounded-lg sm:rounded-xl border border-slate-200 bg-white hover:bg-slate-100 active:bg-slate-200 text-[10px] sm:text-xs font-semibold text-slate-700 transition cursor-pointer text-center leading-tight break-words whitespace-normal"
                     >
                         Kemarin
                     </button>
                     <button
                         type="button"
                         onclick="setRelativeDate(0)"
-                        class="h-8 sm:h-10 px-2 sm:px-3.5 rounded-lg sm:rounded-xl bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-[11px] sm:text-xs font-semibold text-white shadow-sm transition cursor-pointer text-center leading-tight break-words whitespace-normal"
+                        class="h-7 sm:h-10 px-1.5 sm:px-3.5 rounded-lg sm:rounded-xl bg-sky-600 hover:bg-sky-700 active:bg-sky-800 text-[10px] sm:text-xs font-semibold text-white shadow-sm transition cursor-pointer text-center leading-tight break-words whitespace-normal"
                     >
                         Hari Ini
                     </button>
                     <button
                         type="button"
                         onclick="setRelativeDate(1)"
-                        class="h-8 sm:h-10 px-2 sm:px-3.5 rounded-lg sm:rounded-xl border border-slate-200 bg-white hover:bg-slate-100 active:bg-slate-200 text-[11px] sm:text-xs font-semibold text-slate-700 transition cursor-pointer text-center leading-tight break-words whitespace-normal"
+                        class="h-7 sm:h-10 px-1.5 sm:px-3.5 rounded-lg sm:rounded-xl border border-slate-200 bg-white hover:bg-slate-100 active:bg-slate-200 text-[10px] sm:text-xs font-semibold text-slate-700 transition cursor-pointer text-center leading-tight break-words whitespace-normal"
                     >
                         Besok
                     </button>
@@ -111,31 +111,31 @@
         </section>
 
         <!-- Grid 2 Kolom Berdampingan & Sama Tinggi (Mobile & Desktop) -->
-        <main class="grid grid-cols-2 gap-2 sm:gap-4 flex-1 min-h-0 items-stretch overflow-hidden">
+        <main class="grid grid-cols-2 gap-1.5 sm:gap-4 flex-1 min-h-0 items-stretch overflow-hidden">
             <!-- Kartu Kiri: 6 Bulan • Full Cream 750ml -->
-            <article id="card6" class="min-w-0 min-h-0 bg-white rounded-xl sm:rounded-2xl shadow-sm border-2 border-sky-200 p-2 sm:p-3.5 flex flex-col gap-1.5 sm:gap-2 overflow-hidden">
+            <article id="card6" class="min-w-0 min-h-0 bg-white rounded-xl sm:rounded-2xl shadow-sm border-2 border-sky-200 p-1.5 sm:p-3.5 flex flex-col gap-1 sm:gap-2 overflow-hidden">
                 <!-- Header Kartu -->
-                <div class="shrink-0 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 min-w-0">
+                <div class="shrink-0 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-1 min-w-0">
                     <div class="min-w-0">
-                        <div class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[8.5px] sm:text-[11px] font-extrabold uppercase tracking-wide leading-tight break-words whitespace-normal">
+                        <div class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[7.5px] sm:text-[11px] font-extrabold uppercase tracking-wide leading-tight break-words whitespace-normal">
                             <svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                             </svg>
                             <span class="break-words whitespace-normal leading-tight">6 Bulan • Full Cream 750ml</span>
                         </div>
-                        <p class="text-[8.5px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight break-words whitespace-normal">Khusus Full Cream 750ml</p>
+                        <p class="text-[7.5px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight break-words whitespace-normal">Khusus Full Cream 750ml</p>
                     </div>
-                    <span id="days6" class="self-start shrink-0 px-1.5 sm:px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[8.5px] sm:text-[10px] font-bold leading-tight break-words whitespace-normal">
+                    <span id="days6" class="self-start shrink-0 px-1.5 sm:px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[7.5px] sm:text-[10px] font-bold leading-tight break-words whitespace-normal">
                         -- Hari
                     </span>
                 </div>
 
                 <!-- Tanggal Expired & Produksi -->
                 <div class="shrink-0 min-w-0">
-                    <p class="text-[8.5px] sm:text-[10px] font-semibold text-slate-400 uppercase tracking-wider leading-none break-words whitespace-normal">Tanggal Expired</p>
-                    <h2 id="ed6Full" class="text-sm sm:text-2xl font-extrabold text-sky-950 mt-0.5 leading-tight break-words whitespace-normal">--</h2>
-                    <p id="ed6Day" class="text-[10px] sm:text-xs font-semibold text-sky-600 leading-tight break-words whitespace-normal">--</p>
-                    <p class="text-[8.5px] sm:text-[10px] font-medium text-slate-500 leading-tight break-words whitespace-normal">
+                    <p class="text-[7.5px] sm:text-[10px] font-semibold text-slate-400 uppercase tracking-wider leading-none break-words whitespace-normal">Tanggal Expired</p>
+                    <h2 id="ed6Full" class="text-xs sm:text-2xl font-extrabold text-sky-950 mt-0.5 leading-tight break-words whitespace-normal">--</h2>
+                    <p id="ed6Day" class="text-[9px] sm:text-xs font-semibold text-sky-600 leading-tight break-words whitespace-normal">--</p>
+                    <p class="text-[7.5px] sm:text-[10px] font-medium text-slate-500 leading-tight break-words whitespace-normal">
                         Produksi: <strong class="text-sky-950"><span class="prod-day-text">-</span>, <span class="prod-date-text">-</span></strong>
                     </p>
                 </div>
@@ -284,51 +284,51 @@
                 </div>
 
                 <!-- Kotak Ringkas Format Kemasan, H+1 Expired & Contoh Koding -->
-                <div class="shrink-0 rounded-lg sm:rounded-xl bg-sky-50/80 border border-sky-200 px-2 py-1.5 sm:px-3 sm:py-2 space-y-1 sm:space-y-1.5 min-w-0">
+                <div class="shrink-0 rounded-lg sm:rounded-xl bg-sky-50/80 border border-sky-200 px-1.5 py-1 sm:px-3 sm:py-2 space-y-0.5 sm:space-y-1.5 min-w-0">
                     <div class="flex items-center justify-between gap-1 min-w-0">
-                        <span class="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-sky-700 leading-tight break-words whitespace-normal">Format Kemasan</span>
-                        <span id="ed6Short" class="shrink-0 text-right text-xs sm:text-base font-black font-mono tabular-nums tracking-wider text-slate-900 leading-tight whitespace-nowrap">-- -- --</span>
+                        <span class="text-[7.5px] sm:text-[11px] font-bold uppercase tracking-wide text-sky-700 leading-tight break-words whitespace-normal">Format Kemasan</span>
+                        <span id="ed6Short" class="shrink-0 text-right text-[10px] sm:text-base font-black font-mono tabular-nums tracking-wider text-slate-900 leading-tight whitespace-nowrap">-- -- --</span>
                     </div>
-                    <div class="border-t border-sky-200/80 pt-1 sm:pt-1.5 flex items-center justify-between gap-1 min-w-0">
-                        <span class="inline-flex items-center gap-1 text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-amber-700 leading-tight break-words whitespace-normal">
+                    <div class="border-t border-sky-200/80 pt-0.5 sm:pt-1.5 flex items-center justify-between gap-1 min-w-0">
+                        <span class="inline-flex items-center gap-0.5 sm:gap-1 text-[7.5px] sm:text-[11px] font-bold uppercase tracking-wide text-amber-700 leading-tight break-words whitespace-normal">
                             <svg class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                             </svg>
                             H+1 Expired
                         </span>
-                        <span id="ed6PlusOne" class="shrink-0 text-right text-xs sm:text-base font-black font-mono tabular-nums tracking-wider text-slate-900 leading-tight whitespace-nowrap">-- -- --</span>
+                        <span id="ed6PlusOne" class="shrink-0 text-right text-[10px] sm:text-base font-black font-mono tabular-nums tracking-wider text-slate-900 leading-tight whitespace-nowrap">-- -- --</span>
                     </div>
-                    <div class="border-t border-sky-200/80 pt-1 sm:pt-1.5 flex items-start justify-between gap-1 min-w-0">
-                        <span class="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-500 leading-tight break-words whitespace-normal">Contoh Koding</span>
-                        <span id="ed6Coding" class="shrink-0 text-[10px] sm:text-xs font-black font-mono tabular-nums tracking-wide text-slate-800 leading-tight text-right whitespace-nowrap">3AA -- -- --<br>--:-- PSR</span>
+                    <div class="border-t border-sky-200/80 pt-0.5 sm:pt-1.5 flex items-start justify-between gap-1 min-w-0">
+                        <span class="text-[7.5px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-500 leading-tight break-words whitespace-normal">Contoh Koding</span>
+                        <span id="ed6Coding" class="shrink-0 text-[8.5px] sm:text-xs font-black font-mono tabular-nums tracking-wide text-slate-800 leading-tight text-right whitespace-nowrap">3AA -- -- --<br>--:-- PSR</span>
                     </div>
                 </div>
             </article>
 
             <!-- Kartu Kanan: 9 Bulan • Semua Rasa (Warna Serasi 750ml) -->
-            <article id="card9" class="min-w-0 min-h-0 bg-white rounded-xl sm:rounded-2xl shadow-sm border-2 border-sky-200 p-2 sm:p-3.5 flex flex-col gap-1.5 sm:gap-2 overflow-hidden">
+            <article id="card9" class="min-w-0 min-h-0 bg-white rounded-xl sm:rounded-2xl shadow-sm border-2 border-sky-200 p-1.5 sm:p-3.5 flex flex-col gap-1 sm:gap-2 overflow-hidden">
                 <!-- Header Kartu -->
-                <div class="shrink-0 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 min-w-0">
+                <div class="shrink-0 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-0.5 sm:gap-1 min-w-0">
                     <div class="min-w-0">
-                        <div class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[8.5px] sm:text-[11px] font-extrabold uppercase tracking-wide leading-tight break-words whitespace-normal">
+                        <div class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[7.5px] sm:text-[11px] font-extrabold uppercase tracking-wide leading-tight break-words whitespace-normal">
                             <svg class="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                             </svg>
                             <span class="break-words whitespace-normal leading-tight">9 Bulan • Semua Rasa</span>
                         </div>
-                        <p class="text-[8.5px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight break-words whitespace-normal">125ml, 225ml, 250ml &amp; 750ml</p>
+                        <p class="text-[7.5px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight break-words whitespace-normal">125ml, 225ml, 250ml &amp; 750ml</p>
                     </div>
-                    <span id="days9" class="self-start shrink-0 px-1.5 sm:px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[8.5px] sm:text-[10px] font-bold leading-tight break-words whitespace-normal">
+                    <span id="days9" class="self-start shrink-0 px-1.5 sm:px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[7.5px] sm:text-[10px] font-bold leading-tight break-words whitespace-normal">
                         -- Hari
                     </span>
                 </div>
 
                 <!-- Tanggal Expired & Produksi -->
                 <div class="shrink-0 min-w-0">
-                    <p class="text-[8.5px] sm:text-[10px] font-semibold text-slate-400 uppercase tracking-wider leading-none break-words whitespace-normal">Tanggal Expired</p>
-                    <h2 id="ed9Full" class="text-sm sm:text-2xl font-extrabold text-sky-950 mt-0.5 leading-tight break-words whitespace-normal">--</h2>
-                    <p id="ed9Day" class="text-[10px] sm:text-xs font-semibold text-sky-600 leading-tight break-words whitespace-normal">--</p>
-                    <p class="text-[8.5px] sm:text-[10px] font-medium text-slate-500 leading-tight break-words whitespace-normal">
+                    <p class="text-[7.5px] sm:text-[10px] font-semibold text-slate-400 uppercase tracking-wider leading-none break-words whitespace-normal">Tanggal Expired</p>
+                    <h2 id="ed9Full" class="text-xs sm:text-2xl font-extrabold text-sky-950 mt-0.5 leading-tight break-words whitespace-normal">--</h2>
+                    <p id="ed9Day" class="text-[9px] sm:text-xs font-semibold text-sky-600 leading-tight break-words whitespace-normal">--</p>
+                    <p class="text-[7.5px] sm:text-[10px] font-medium text-slate-500 leading-tight break-words whitespace-normal">
                         Produksi: <strong class="text-sky-950"><span class="prod-day-text">-</span>, <span class="prod-date-text">-</span></strong>
                     </p>
                 </div>
@@ -457,23 +457,23 @@
                 </div>
 
                 <!-- Kotak Ringkas Format Kemasan, H+1 Expired & Contoh Koding -->
-                <div class="shrink-0 rounded-lg sm:rounded-xl bg-sky-50/80 border border-sky-200 px-2 py-1.5 sm:px-3 sm:py-2 space-y-1 sm:space-y-1.5 min-w-0">
+                <div class="shrink-0 rounded-lg sm:rounded-xl bg-sky-50/80 border border-sky-200 px-1.5 py-1 sm:px-3 sm:py-2 space-y-0.5 sm:space-y-1.5 min-w-0">
                     <div class="flex items-center justify-between gap-1 min-w-0">
-                        <span class="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-sky-700 leading-tight break-words whitespace-normal">Format Kemasan</span>
-                        <span id="ed9Short" class="shrink-0 text-right text-xs sm:text-base font-black font-mono tabular-nums tracking-wider text-slate-900 leading-tight whitespace-nowrap">-- -- --</span>
+                        <span class="text-[7.5px] sm:text-[11px] font-bold uppercase tracking-wide text-sky-700 leading-tight break-words whitespace-normal">Format Kemasan</span>
+                        <span id="ed9Short" class="shrink-0 text-right text-[10px] sm:text-base font-black font-mono tabular-nums tracking-wider text-slate-900 leading-tight whitespace-nowrap">-- -- --</span>
                     </div>
-                    <div class="border-t border-sky-200/80 pt-1 sm:pt-1.5 flex items-center justify-between gap-1 min-w-0">
-                        <span class="inline-flex items-center gap-1 text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-amber-700 leading-tight break-words whitespace-normal">
+                    <div class="border-t border-sky-200/80 pt-0.5 sm:pt-1.5 flex items-center justify-between gap-1 min-w-0">
+                        <span class="inline-flex items-center gap-0.5 sm:gap-1 text-[7.5px] sm:text-[11px] font-bold uppercase tracking-wide text-amber-700 leading-tight break-words whitespace-normal">
                             <svg class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                             </svg>
                             H+1 Expired
                         </span>
-                        <span id="ed9PlusOne" class="shrink-0 text-right text-xs sm:text-base font-black font-mono tabular-nums tracking-wider text-slate-900 leading-tight whitespace-nowrap">-- -- --</span>
+                        <span id="ed9PlusOne" class="shrink-0 text-right text-[10px] sm:text-base font-black font-mono tabular-nums tracking-wider text-slate-900 leading-tight whitespace-nowrap">-- -- --</span>
                     </div>
-                    <div class="border-t border-sky-200/80 pt-1 sm:pt-1.5 flex items-start justify-between gap-1 min-w-0">
-                        <span class="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-500 leading-tight break-words whitespace-normal">Contoh Koding</span>
-                        <span id="ed9Coding" class="shrink-0 text-[10px] sm:text-xs font-black font-mono tabular-nums tracking-wide text-slate-800 leading-tight text-right whitespace-nowrap">1AA -- -- --<br>--:-- PSR</span>
+                    <div class="border-t border-sky-200/80 pt-0.5 sm:pt-1.5 flex items-start justify-between gap-1 min-w-0">
+                        <span class="text-[7.5px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-500 leading-tight break-words whitespace-normal">Contoh Koding</span>
+                        <span id="ed9Coding" class="shrink-0 text-[8.5px] sm:text-xs font-black font-mono tabular-nums tracking-wide text-slate-800 leading-tight text-right whitespace-nowrap">1AA -- -- --<br>--:-- PSR</span>
                     </div>
                 </div>
             </article>
