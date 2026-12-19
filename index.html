@@ -91,7 +91,7 @@
                             </svg>
                             <span class="break-words whitespace-normal leading-tight">6 Bulan • Full Cream 750ml</span>
                         </div>
-                        <p class="text-[8.5px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight break-words whitespace-normal">Khusus varian Full Cream 750ml</p>
+                        <p class="text-[8.5px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight break-words whitespace-normal">Khusus Full Cream 750ml</p>
                     </div>
                     <span id="days6" class="self-start shrink-0 px-1.5 sm:px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[8.5px] sm:text-[10px] font-bold leading-tight break-words whitespace-normal">
                         -- Hari
@@ -268,7 +268,7 @@
                     </div>
                     <div class="border-t border-sky-200/80 pt-1 sm:pt-1.5 flex items-start justify-between gap-1 min-w-0">
                         <span class="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-500 leading-tight break-words whitespace-normal">Contoh Koding</span>
-                        <span id="ed6Coding" class="shrink-0 text-[10px] sm:text-xs font-black font-mono tabular-nums tracking-wide text-slate-800 leading-tight text-right whitespace-nowrap">3AA -- -- --<br>12:00 PSR</span>
+                        <span id="ed6Coding" class="shrink-0 text-[10px] sm:text-xs font-black font-mono tabular-nums tracking-wide text-slate-800 leading-tight text-right whitespace-nowrap">3AA -- -- --<br>--:-- PSR</span>
                     </div>
                 </div>
             </article>
@@ -441,7 +441,7 @@
                     </div>
                     <div class="border-t border-sky-200/80 pt-1 sm:pt-1.5 flex items-start justify-between gap-1 min-w-0">
                         <span class="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-500 leading-tight break-words whitespace-normal">Contoh Koding</span>
-                        <span id="ed9Coding" class="shrink-0 text-[10px] sm:text-xs font-black font-mono tabular-nums tracking-wide text-slate-800 leading-tight text-right whitespace-nowrap">1AA -- -- --<br>12:00 PSR</span>
+                        <span id="ed9Coding" class="shrink-0 text-[10px] sm:text-xs font-black font-mono tabular-nums tracking-wide text-slate-800 leading-tight text-right whitespace-nowrap">1AA -- -- --<br>--:-- PSR</span>
                     </div>
                 </div>
             </article>
@@ -557,6 +557,68 @@
         }
 
         /**
+         * Mengambil waktu real-time saat ini dalam format HH:MM
+         */
+        function getCurrentTimeHM() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            return `${hh}:${mm}`;
+        }
+
+        /**
+         * Menghitung dan memperbarui seluruh elemen tanggal pada kedua kartu & SVG
+         */
+        function calculate() {
+            try {
+                const val = prodDateInput.value;
+                if (!val) return;
+
+                const parts = val.split('-').map(Number);
+                if (parts.length !== 3 || parts.some(isNaN)) return;
+
+                const prodDate = new Date(parts[0], parts[1] - 1, parts[2]);
+                const prodInfo = formatDateInfo(prodDate);
+                const currentTime = getCurrentTimeHM();
+
+                const ed6Date = addMonthsSafe(prodDate, 6);
+                const ed6PlusOneDate = new Date(ed6Date.getFullYear(), ed6Date.getMonth(), ed6Date.getDate() + 1);
+                const ed6 = formatDateInfo(ed6Date, prodDate);
+                const ed6PlusOne = formatDateInfo(ed6PlusOneDate);
+
+                const ed9Date = addMonthsSafe(prodDate, 9);
+                const ed9PlusOneDate = new Date(ed9Date.getFullYear(), ed9Date.getMonth(), ed9Date.getDate() + 1);
+                const ed9 = formatDateInfo(ed9Date, prodDate);
+                const ed9PlusOne = formatDateInfo(ed9PlusOneDate);
+
+                document.querySelectorAll('.prod-day-text').forEach(el => {
+                    el.textContent = prodInfo.dayName;
+                });
+                document.querySelectorAll('.prod-date-text').forEach(el => {
+                    el.textContent = prodInfo.full;
+                });
+
+                document.getElementById('ed6Full').textContent = ed6.full;
+                document.getElementById('ed6Day').textContent = ed6.dayName;
+                document.getElementById('ed6Short').textContent = ed6.short;
+                document.getElementById('ed6Photo').textContent = ed6.short;
+                document.getElementById('days6').textContent = `${ed6.days} Hari`;
+                document.getElementById('ed6PlusOne').textContent = ed6PlusOne.short;
+                document.getElementById('ed6Coding').innerHTML = `3AA ${ed6.short}<br>${currentTime} PSR`;
+
+                document.getElementById('ed9Full').textContent = ed9.full;
+                document.getElementById('ed9Day').textContent = ed9.dayName;
+                document.getElementById('ed9Short').textContent = ed9.short;
+                document.getElementById('ed9Photo').textContent = ed9.short;
+                document.getElementById('days9').textContent = `${ed9.days} Hari`;
+                document.getElementById('ed9PlusOne').textContent = ed9PlusOne.short;
+                document.getElementById('ed9Coding').innerHTML = `1AA ${ed9.short}<br>${currentTime} PSR`;
+            } catch (err) {
+                console.error('Gagal menghitung tanggal expired:', err);
+            }
+        }
+
+        /**
          * Mengatur tanggal produksi relatif terhadap hari ini (-1 = Kemarin, 0 = Hari Ini, 1 = Besok)
          */
         function setRelativeDate(offsetDays) {
@@ -571,6 +633,8 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             setRelativeDate(0);
+            // Perbarui jam real-time setiap 1 detik
+            setInterval(calculate, 1000);
         });
     </script>
 </body>
