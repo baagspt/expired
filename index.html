@@ -266,9 +266,9 @@
                         </span>
                         <span id="ed6PlusOne" class="shrink-0 text-right text-xs sm:text-base font-black font-mono tabular-nums tracking-wider text-slate-900 leading-tight whitespace-nowrap">-- -- --</span>
                     </div>
-                    <div class="border-t border-sky-200/80 pt-1 sm:pt-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-1 min-w-0">
+                    <div class="border-t border-sky-200/80 pt-1 sm:pt-1.5 flex items-start justify-between gap-1 min-w-0">
                         <span class="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-500 leading-tight break-words whitespace-normal">Contoh Koding</span>
-                        <span id="ed6Coding" class="text-[10px] sm:text-xs font-black font-mono tracking-wide text-slate-800 leading-tight break-words whitespace-normal sm:text-right">3AA -- -- -- 12:00 PSR</span>
+                        <span id="ed6Coding" class="shrink-0 text-[10px] sm:text-xs font-black font-mono tabular-nums tracking-wide text-slate-800 leading-tight text-right whitespace-nowrap">3AA -- -- --<br>12:00 PSR</span>
                     </div>
                 </div>
             </article>
@@ -439,9 +439,9 @@
                         </span>
                         <span id="ed9PlusOne" class="shrink-0 text-right text-xs sm:text-base font-black font-mono tabular-nums tracking-wider text-slate-900 leading-tight whitespace-nowrap">-- -- --</span>
                     </div>
-                    <div class="border-t border-sky-200/80 pt-1 sm:pt-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-1 min-w-0">
+                    <div class="border-t border-sky-200/80 pt-1 sm:pt-1.5 flex items-start justify-between gap-1 min-w-0">
                         <span class="text-[8.5px] sm:text-[11px] font-bold uppercase tracking-wide text-slate-500 leading-tight break-words whitespace-normal">Contoh Koding</span>
-                        <span id="ed9Coding" class="text-[10px] sm:text-xs font-black font-mono tracking-wide text-slate-800 leading-tight break-words whitespace-normal sm:text-right">1AA -- -- -- 12:00 PSR</span>
+                        <span id="ed9Coding" class="shrink-0 text-[10px] sm:text-xs font-black font-mono tabular-nums tracking-wide text-slate-800 leading-tight text-right whitespace-nowrap">1AA -- -- --<br>12:00 PSR</span>
                     </div>
                 </div>
             </article>
@@ -542,7 +542,7 @@
                 document.getElementById('ed6Photo').textContent = ed6.short;
                 document.getElementById('days6').textContent = `${ed6.days} Hari`;
                 document.getElementById('ed6PlusOne').textContent = ed6PlusOne.short;
-                document.getElementById('ed6Coding').textContent = `3AA ${ed6.short} 12:00 PSR`;
+                document.getElementById('ed6Coding').innerHTML = `3AA ${ed6.short}<br>12:00 PSR`;
 
                 document.getElementById('ed9Full').textContent = ed9.full;
                 document.getElementById('ed9Day').textContent = ed9.dayName;
@@ -550,7 +550,7 @@
                 document.getElementById('ed9Photo').textContent = ed9.short;
                 document.getElementById('days9').textContent = `${ed9.days} Hari`;
                 document.getElementById('ed9PlusOne').textContent = ed9PlusOne.short;
-                document.getElementById('ed9Coding').textContent = `1AA ${ed9.short} 12:00 PSR`;
+                document.getElementById('ed9Coding').innerHTML = `1AA ${ed9.short}<br>12:00 PSR`;
             } catch (err) {
                 console.error('Gagal menghitung tanggal expired:', err);
             }
