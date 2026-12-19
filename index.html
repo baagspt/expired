@@ -39,16 +39,48 @@
 
         <!-- Panel Input Tanggal Produksi -->
         <section class="shrink-0 bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200 p-2 sm:p-3">
-            <div class="flex flex-col sm:flex-row sm:items-end gap-1.5 sm:gap-3">
-                <div class="flex-1 min-w-0">
-                    <label for="prodDate" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1 leading-tight break-words whitespace-normal">
-                        Tanggal Produksi
-                    </label>
-                    <input
-                        type="date"
-                        id="prodDate"
-                        class="w-full h-9 sm:h-10 rounded-lg sm:rounded-xl border border-slate-300 bg-slate-50 px-2.5 sm:px-3 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
-                    >
+            <div class="flex flex-col sm:flex-row sm:items-end gap-1.5 sm:gap-2.5">
+                <div class="flex flex-1 items-end gap-1.5 sm:gap-2 min-w-0">
+                    <div class="flex-1 min-w-0">
+                        <label for="prodDate" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1 leading-tight break-words whitespace-normal">
+                            Tanggal Produksi
+                        </label>
+                        <input
+                            type="date"
+                            id="prodDate"
+                            class="w-full h-9 sm:h-10 rounded-lg sm:rounded-xl border border-slate-300 bg-slate-50 px-2 sm:px-3 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+                        >
+                    </div>
+
+                    <!-- Pilihan Nomor Mesin (1, 2, 4 untuk 9 Bulan; 750ml tetap 3) -->
+                    <div class="w-16 sm:w-20 shrink-0">
+                        <label for="machineSelect" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1 leading-tight truncate">
+                            Mesin
+                        </label>
+                        <select
+                            id="machineSelect"
+                            class="w-full h-9 sm:h-10 rounded-lg sm:rounded-xl border border-slate-300 bg-slate-50 px-1.5 sm:px-2 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition cursor-pointer"
+                        >
+                            <option value="1" selected>1</option>
+                            <option value="2">2</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+
+                    <!-- Input Kode Planning (AA) -->
+                    <div class="w-16 sm:w-20 shrink-0">
+                        <label for="planInput" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-0.5 sm:mb-1 leading-tight truncate">
+                            Kode
+                        </label>
+                        <input
+                            type="text"
+                            id="planInput"
+                            value="AA"
+                            maxlength="4"
+                            placeholder="AA"
+                            class="w-full h-9 sm:h-10 rounded-lg sm:rounded-xl border border-slate-300 bg-slate-50 px-2 text-xs sm:text-sm font-bold font-mono uppercase text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+                        >
+                    </div>
                 </div>
 
                 <!-- 3 Tombol Cepat Tanggal (Sejajar grid-cols-3) -->
@@ -458,6 +490,8 @@
         ];
 
         const prodDateInput = document.getElementById('prodDate');
+        const machineSelect = document.getElementById('machineSelect');
+        const planInput = document.getElementById('planInput');
 
         /**
          * Mengubah objek Date menjadi format YYYY-MM-DD untuk input[type="date"]
@@ -580,6 +614,8 @@
                 const prodDate = new Date(parts[0], parts[1] - 1, parts[2]);
                 const prodInfo = formatDateInfo(prodDate);
                 const currentTime = getCurrentTimeHM();
+                const machineNum = machineSelect ? machineSelect.value : '1';
+                const planCode = (planInput && planInput.value.trim() ? planInput.value.trim() : 'AA').toUpperCase();
 
                 const ed6Date = addMonthsSafe(prodDate, 6);
                 const ed6PlusOneDate = new Date(ed6Date.getFullYear(), ed6Date.getMonth(), ed6Date.getDate() + 1);
@@ -604,7 +640,7 @@
                 document.getElementById('ed6Photo').textContent = ed6.short;
                 document.getElementById('days6').textContent = `${ed6.days} Hari`;
                 document.getElementById('ed6PlusOne').textContent = ed6PlusOne.short;
-                document.getElementById('ed6Coding').innerHTML = `3AA ${ed6.short}<br>${currentTime} PSR`;
+                document.getElementById('ed6Coding').innerHTML = `3${planCode} ${ed6.short}<br>${currentTime} PSR`;
 
                 document.getElementById('ed9Full').textContent = ed9.full;
                 document.getElementById('ed9Day').textContent = ed9.dayName;
@@ -612,7 +648,7 @@
                 document.getElementById('ed9Photo').textContent = ed9.short;
                 document.getElementById('days9').textContent = `${ed9.days} Hari`;
                 document.getElementById('ed9PlusOne').textContent = ed9PlusOne.short;
-                document.getElementById('ed9Coding').innerHTML = `1AA ${ed9.short}<br>${currentTime} PSR`;
+                document.getElementById('ed9Coding').innerHTML = `${machineNum}${planCode} ${ed9.short}<br>${currentTime} PSR`;
             } catch (err) {
                 console.error('Gagal menghitung tanggal expired:', err);
             }
@@ -630,6 +666,8 @@
 
         prodDateInput.addEventListener('input', calculate);
         prodDateInput.addEventListener('change', calculate);
+        if (machineSelect) machineSelect.addEventListener('change', calculate);
+        if (planInput) planInput.addEventListener('input', calculate);
 
         window.addEventListener('DOMContentLoaded', () => {
             setRelativeDate(0);
